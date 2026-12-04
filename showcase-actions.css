@@ -1,0 +1,16 @@
+.showcase-flow-tools { display:flex; align-items:center; flex-wrap:wrap; gap:7px 14px; margin:14px 0; font-size:.9rem; line-height:1.45; }
+.showcase-flow-tools a,.showcase-flow-tools button { font:inherit; font-weight:650; color:inherit; background:transparent; border:0; padding:2px 0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.showcase-flow-tools a:focus-visible,.showcase-flow-tools button:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.showcase-local-note,.showcase-status { color:inherit; opacity:.86; font-size:.85rem; line-height:1.5; }
+.showcase-status { margin:.4rem 0; }
+.showcase-status:empty { display:none; }
+.showcase-booked-details { margin:.5rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+[data-showcase-page] [hidden] { display:none!important; }
+[data-showcase-action][disabled] { cursor:default; opacity:.55; }
+.showcase-reserved { color:#ffda9e; border-color:#b18a48; background:#3b3120; }
+.showcase-blocked { color:#ffbdcc; border-color:#a46172; background:#39282e; }
+.showcase-recording-dialog { width:min(90vw, 30rem); margin:auto; padding:1.6rem; background:#192129; color:#f1f3f5; border:1px solid #57616b; border-radius:12px; }
+.showcase-recording-dialog h2 { font-size:1.3rem; font-weight:700; }
+.showcase-recording-dialog p { margin:.75rem 0 1.2rem; line-height:1.5; }
+.showcase-recording-dialog::backdrop { background:rgba(6,11,18,.78); }
+

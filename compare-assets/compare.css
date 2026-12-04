@@ -1,0 +1,25 @@
+@font-face{font-family:Geist;src:url("geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{font-family:Geist,system-ui,sans-serif;color:#152c23;background:#f5f6f0;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#102822;color:#f2f5eb}
+.mast,main{max-width:1260px;margin:auto;padding-left:clamp(20px,5vw,74px);padding-right:clamp(20px,5vw,74px)}
+.mast{height:72px;display:flex;align-items:center;gap:12px;font-size:1rem}
+.mast img{object-fit:contain}
+main{padding-top:clamp(36px,6vw,80px);padding-bottom:48px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.4rem,5vw,4.75rem);font-weight:660;line-height:1.03;letter-spacing:-.059em}
+.lead{font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.5;color:#536359;margin:14px 0 32px}
+.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.version{border:1px solid #bac8bb;background:white;border-radius:13px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.version:focus-visible{outline:4px solid #9f6811;outline-offset:4px}
+.preview{aspect-ratio:16/9;overflow:hidden;background:#0c1c18;border-bottom:1px solid #a9b6aa}
+.preview img{width:100%;height:100%;display:block;object-fit:cover;object-position:top left}
+.copy{padding:clamp(18px,2.3vw,30px);display:flex;flex-direction:column;align-items:flex-start;flex:1}
+h2{font-size:clamp(1.55rem,2.3vw,2.2rem);line-height:1.15;letter-spacing:-.04em}
+.copy p{color:#506157;line-height:1.5;max-width:390px;font-size:1rem;margin:8px 0 22px}
+.open{background:#e9eee6;color:#244635;border:1px solid #b7cabb;border-radius:6px;font-weight:650;font-size:.95rem;padding:10px 17px;margin-top:auto}
+.new .open{color:#fff;background:#235743;border-color:#235743}
+.version:hover{border-color:#517c62}.version:hover .open{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.mast{height:57px}.mast img{width:40px;height:36px}.versions{grid-template-columns:1fr}.lead{margin-bottom:22px}.preview{aspect-ratio:2.2}.copy p{margin-bottom:14px}main{padding-top:30px}}
+

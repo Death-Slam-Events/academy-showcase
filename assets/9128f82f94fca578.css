@@ -1,0 +1,31 @@
+#vod-library { --vod-nav-height: 0px; }
+#vod-library :is(a, button, input, select, summary) { scroll-margin-top: calc(var(--vod-nav-height) + 3.75rem); }
+.vod-results-bar { position: sticky; top: var(--vod-nav-height); z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 44px; padding-block: 0.25rem; background: var(--academy-bg); border-bottom: 1px solid var(--academy-border); scroll-margin-top: var(--vod-nav-height); }
+.vod-filter-return { display: inline-flex; align-items: center; min-height: 36px; flex: 0 0 auto; color: var(--academy-cream); padding-inline: 0.3rem; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.2em; }
+#vod-library[data-filters-visible] .vod-filter-return { visibility: hidden; }
+.vod-meta-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; }
+.vod-meta-tag img, .vod-picker-trigger img, .vod-picker-option img { object-fit: contain; flex: 0 0 auto; }
+.vod-picker-option img, .vod-picker-trigger img { border-radius: 5px; background: rgb(64, 88, 84); }
+.vod-rank-tag { color: var(--academy-cream); background: rgba(236, 209, 170, 0.09); }
+.vod-picker-trigger, .vod-picker-option { display: flex; align-items: center; gap: 8px; border-radius: 8px; color: rgb(238, 246, 244); text-align: left; font-size: 0.875rem; min-width: 0px; }
+.vod-picker-trigger { width: 100%; min-height: 44px; padding: 5px 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); }
+.vod-picker-trigger::after { content: ""; margin-left: auto; width: 7px; height: 7px; border-style: solid; border-color: rgb(166, 189, 184); border-image: none; border-width: 0px 1.5px 1.5px 0px; transform: translateY(-2px) rotate(45deg); flex: 0 0 auto; }
+#vod-filter-picker { width: min(34rem, 100% - 1.5rem); max-height: min(80dvh, 39rem); margin: auto; padding: 1rem; background: rgb(18, 32, 30); color: rgb(240, 246, 245); border: 1px solid rgb(60, 86, 82); border-radius: 12px; }
+#vod-filter-picker[open] { display: flex; flex-direction: column; gap: 0.75rem; }
+#vod-filter-picker::backdrop { background: rgba(4, 12, 11, 0.78); }
+.vod-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.vod-picker-header h2 { font-weight: 700; font-size: 1.2rem; }
+.vod-picker-header button { min-width: 40px; min-height: 36px; font-size: 1.5rem; line-height: 1; }
+#vod-picker-search { min-height: 44px; padding: 0.5rem 0.75rem; background: rgb(29, 48, 45); border: 1px solid rgb(76, 102, 97); border-radius: 6px; }
+#vod-picker-options { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 4px; overflow-y: auto; overscroll-behavior: contain; padding: 3px; }
+.vod-picker-option { min-height: 44px; padding: 4px 6px; border: 1px solid transparent; }
+.vod-picker-option:hover, .vod-picker-option:focus-visible { background: rgb(35, 59, 55); }
+.vod-picker-option[aria-pressed="true"] { color: rgb(177, 240, 220); border-color: rgb(101, 157, 145); background: rgb(28, 55, 49); }
+#vod-picker-empty { color: rgb(178, 194, 189); padding: 0.25rem; }
+@media (max-width: 1099px) {
+  #vod-library { --vod-nav-height: 113px; }
+}
+@media (max-width: 600px) {
+  #vod-picker-options { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .vod-results-bar h2 { font-size: 1rem; }
+}

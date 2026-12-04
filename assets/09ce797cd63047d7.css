@@ -1,0 +1,6 @@
+select { appearance: none; background-image: none; background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1.5em 1.5em; padding-right: 2.5rem; }
+.empty-state-icon { width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid; margin-bottom: 0.75rem; }
+.lazy-img { opacity: 0; transition: opacity 0.3s; }
+.lazy-img.loaded { opacity: 1; }
+dialog.app-modal { background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 1rem; max-width: none; }
+dialog.app-modal::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(4px); }
