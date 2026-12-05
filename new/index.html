@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>Dashboard | Death Slam Academy</title><link rel="stylesheet" href="../assets/b2dd0f19e862acd1.css"><link rel="stylesheet" href="../assets/09ce797cd63047d7.css"><link rel="stylesheet" href="../assets/1c36a1fafa6aa47f.css"><link rel="stylesheet" href="../showcase-shell.css"><script defer src="../showcase-shell.js"></script><link rel="stylesheet" href="../showcase-actions.css"><script defer src="../showcase-actions.js"></script></head><body data-showcase-page="index" data-showcase-version="new" class="academy-app min-h-screen">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>Dashboard | Death Slam Academy</title><link rel="stylesheet" href="../assets/b2dd0f19e862acd1.css"><link rel="stylesheet" href="../assets/09ce797cd63047d7.css"><link rel="stylesheet" href="../assets/1c36a1fafa6aa47f.css"><link rel="stylesheet" href="../showcase-shell.css"><script defer src="../showcase-shell.js"></script><link rel="stylesheet" href="../showcase-actions.css"><script defer src="../showcase-actions.js"></script><link rel="stylesheet" href="../showcase-event-times.css"><script src="../showcase-event-times.js" defer></script></head><body data-showcase-page="index" data-showcase-version="new" class="academy-app min-h-screen">
     <a class="academy-skip" href="#main-content">Skip to content</a>
     
 <header class="academy-sidebar">
@@ -173,7 +173,7 @@
         <h1>Welcome back, Demo student</h1>
         <p class="dash-sub">Student · Member since December 2026 · <a href="welcome.html">Getting started</a> · <a href="membership.html">Change membership</a></p>
         
-<a class="academy-text-link" href="introduction-student.html">My introductions →</a>
+
 
 
     </div>
@@ -232,20 +232,12 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h2 class="text-lg font-semibold text-white">Upcoming Events</h2>
-                    <div class="text-xs text-gray-500" id="user-timezone">Times shown in America/New York</div>
+                    <div class="text-xs text-gray-500" data-demo-zone></div>
                 </div>
                 <a href="events.html" class="text-sm text-brand-400 hover:text-brand-300 transition-colors">View all</a>
             </div>
             
-            <div class="rounded-lg border border-white/[0.08] bg-white/[0.04] p-4 text-sm">
-                <div class="empty-state-icon">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path>
-                    </svg>
-                </div>
-                <div class="font-medium text-white">Nothing scheduled yet</div>
-                <p class="text-gray-400 mt-1">New classes and live sessions will show up here as soon as they are posted.</p>
-            </div>
+            <article class="academy-demo-event"><div class="event-day" aria-hidden="true"><span data-demo-month></span><strong data-demo-day></strong></div><div><h3 class="font-semibold text-white">Rotation practice</h3><time data-demo-time></time></div></article>
             
         </div>
 

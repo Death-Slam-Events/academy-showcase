@@ -31,16 +31,48 @@
       confirm.addEventListener('click',()=>{state.tier='VIP';save();render();});render();
     }
   }
-  if(page==='replay'){
-    const form=$('.replay-checklist'),result=$('#practice-focus');
-    if(form&&result){form.addEventListener('submit',()=>{
-      const answers=new FormData(form),focus=Object.keys(drills).find(k=>answers.get(k)==='inconsistent');
-      result.replaceChildren(make('h2',focus?'Your practice focus':'Choose a practice focus'));
-      if(!focus){result.append(make('p','Select Needs practice for a topic you want to work on.'));return;}
-      state.focus=drills[focus];save();
-      result.append(make('h3',state.focus[0]),make('p',state.focus[1]),link('Set a practice goal','learning.html#new-goal'));
-      result.scrollIntoView({block:'nearest'});});
+  const recordings = {
+    'laning': [1, 'Sample Ivy replay review'],
+    'movement-mechanics': [3, 'Movement review: finding an escape route'],
+    'aim': [4, 'Aim review: crosshair placement'],
+    'farming-economy': [5, 'Farming review: wave or camp?'],
+    'rotations-objectives': [2, 'Rotation decisions (sample replay)'],
+    'teamfighting-positioning': [6, 'Teamfight review: choosing cover'],
+    'builds-itemization': [7, 'Item review: buying for the next fight'],
+  };
+  function showFindings(slugs) {
+    const list = $('[data-review-findings]');
+    if (!list) return;
+    const savedReview = list.previousElementSibling;
+    if (savedReview?.matches('.learning-muted')) savedReview.remove();
+    list.replaceChildren();
+    for (const slug of slugs.filter(slug => Object.hasOwn(drills, slug))) {
+      const [topic, drill] = drills[slug];
+      const [id, title] = recordings[slug];
+      const finding = make('div', '', 'learning-finding');
+      const base = 'library.html?topic=' + slug;
+      const recommendation = make('div', '', 'learning-recommendations');
+      const watch = link('', base + '&open=' + id);
+      watch.append(make('small', 'Suggested recording'), make('span', title));
+      recommendation.append(watch);
+      const browse = make('p');
+      browse.append(link('See all ' + topic.toLowerCase() + ' videos', base + '#recordings'));
+      finding.append(make('h3', topic), make('p', drill), recommendation, browse,
+        link('Set a goal for ' + topic.toLowerCase(), 'learning.html?focus=' + slug + '#new-goal'));
+      list.append(finding);
     }
+    if (!list.children.length) list.append(make('p', 'No repeated problem was flagged in this review.'));
+  }
+  if (Array.isArray(state.findings)) showFindings(state.findings);
+  if (page === 'replay') {
+    const form = $('.replay-checklist');
+    form.addEventListener('submit', () => {
+      const answers = new FormData(form);
+      state.findings = Object.keys(drills).filter(key => answers.get(key) === 'inconsistent');
+      save();
+      showFindings(state.findings);
+      $('#practice-focus').focus();
+    });
   }
   if(page==='learning'){
     for(const form of $$('form').filter(f=>f.elements.step_key)) {
@@ -52,7 +84,12 @@
     }
     const form=$('#new-goal form');
     if(form){
-      if(state.focus&&!form.elements.title.value){form.elements.title.value='Practice '+state.focus[0];form.elements.action.value=state.focus[1];}
+      const focus = new URLSearchParams(location.search).get('focus');
+      if (Object.hasOwn(drills, focus)) {
+        form.elements.topic_slug.value = focus;
+        form.elements.title.value = 'Practice ' + drills[focus][0];
+        form.elements.action.value = drills[focus][1];
+      }
       form.addEventListener('submit',()=>{const input=new FormData(form);state.goal={title:String(input.get('title')).slice(0,120),action:String(input.get('action')).slice(0,300),target:Math.max(1,Math.min(10000,Number(input.get('target_count'))||1))};state.entries=[];state.done=false;save();location.assign('journal.html');});
     }
   }

@@ -1,0 +1,13 @@
+.academy-demo-event { display:flex; align-items:center; gap:1rem; }
+.academy-demo-event time, .event-editor p { color:#b6c6c3; font-size:.9rem; }
+.event-day { display:grid; min-width:3.4rem; padding:.45rem; text-align:center; background:#18342d; color:#a4decc; border-radius:.5rem; }
+.event-day strong { font-size:1.3rem; }
+.event-editor { padding:1rem 1.4rem; margin:0 0 1.5rem; }
+.event-editor summary { font-weight:650; cursor:pointer; }
+.event-editor form { margin-top:1rem; }
+.event-inputs { display:flex; flex-wrap:wrap; gap:.65rem 1rem; }
+.event-inputs label { display:grid; gap:.25rem; color:#d5e2de; }
+.event-inputs input,.event-inputs select { border-radius:.4rem; border:1px solid #506560; padding:.5rem; color:#ecf4f2; background:#192624; color-scheme:dark; max-width:100%; }
+.event-editor p { margin:.7rem 0; }
+.event-editor [role=status]:empty { display:none; }
+.event-editor button { min-height:40px; }

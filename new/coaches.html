@@ -168,8 +168,8 @@
             
 <div class="match-intro">
     <h1>Heroes &amp; coaches</h1>
-    <p>Pick the heroes you play to see matching coaches and their next classes.</p>
-    <a class="academy-text-link" href="introduction-student.html">My introductions →</a>
+    <p>Pick the heroes you play to find coaches, classes, and VIP booking times.</p>
+    <div class="showcase-flow-tools" aria-label="Sample membership"><span>Try this page as</span><a href="coaches.html?tier=academy#coaches-heading" data-tier="academy" aria-current="page">Academy student</a><a href="coaches.html?tier=vip#coaches-heading" data-tier="vip">VIP student</a></div>
 </div>
 <div class="match-view-switch" aria-label="Hero and coach views">
     <button type="button" data-match-view="heroes" aria-controls="hero-panel" aria-pressed="true">1. Pick heroes</button>
@@ -190,7 +190,7 @@
                     <input id="hero-search" class="hero-search" type="search" placeholder="Search heroes…" autocomplete="off">
                 </div>
                 <button class="academy-button" type="submit">Save my heroes</button>
-                <p id="match-save-state">Unsaved changes. Save your heroes or choose a coach to keep them.</p>
+                <p id="match-save-state">Save your heroes to keep your matches.</p>
             </div>
             <div class="hero-pool">
             
@@ -865,24 +865,23 @@
         <div id="coach-matches">
 
 
-<article class="coach-match coach-match--preferred">
-    <div class="coach-choice">Your chosen coach</div>
+<article class="coach-match" data-coach-id="2">
+    <div class="coach-choice" hidden>Your chosen coach</div>
     <div class="coach-match-header"><span class="coach-monogram" aria-hidden="true">C</span><div><h3>Coach Willow</h3><p>Sample coach for hero and learning checks</p></div></div>
     <p class="coach-hero-label">Matches your heroes</p>
     <div class="coach-hero-list" aria-label="Your matching heroes">
         <span><img src="../assets/2cd038d86935883e.png" alt="" width="25" height="25" class="loaded">Ivy</span>
     </div>
     
-    <button type="submit" name="coach" value="1" form="hero-preferences" class="academy-button coach-select">Meet Coach Willow</button>
-    <p class="coach-no-class">Choosing this coach opens a private Academy introduction.</p>
-    
-    
+    <a class="academy-button coach-select" href="membership.html#membership-switch-heading">Upgrade to VIP<span class="sr-only"> for coaching with Coach Willow</span></a>
+    <button type="button" class="academy-text-link coach-preference">Save Coach Willow as my coach</button>
+
     <details class="coach-details"><summary>About Coach Willow</summary><p class="coach-bio">Sample biography. We review one decision and practice a clear next action.</p></details>
     
     <div class="coach-upcoming"><h4>Next with Coach Willow</h4>
         
         
-        <a href="booking-student.html">
+        <a href="coaching.html?coach=2&amp;tier=academy#coaching-block-3">
             <span class="coach-session-kind">VIP coaching</span><strong>Ivy coaching with Willow (practice booking)</strong><time datetime="2026-12-11T00:00:00+00:00" data-local-time="">Thu, Dec 10, 7:00 PM EST</time>
         </a>
         

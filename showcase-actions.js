@@ -63,6 +63,11 @@
     const picks = [...form.querySelectorAll(".hero-pick select")].map(select => ({
       select, card:select.closest(".hero-pick"), name:select.closest(".hero-pick").querySelector("strong").textContent.trim()
     }));
+    const vip = new URLSearchParams(location.search).get("tier") === "vip";
+    document.querySelectorAll("[data-tier]").forEach(link => {
+      if (link.dataset.tier === (vip ? "vip" : "academy")) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
     const saved = read("heroes", null);
     if (saved) for (const {select,name} of picks) select.value = saved[name] || "0";
     const search = form.querySelector("#hero-search");
@@ -77,24 +82,19 @@
     for (const card of cards) {
       const taught = [...card.querySelectorAll(".coach-hero-list > span")].map(s=>s.textContent.trim());
       card.dataset.taught = JSON.stringify(taught);
-      let choose = card.querySelector(".coach-select");
-      if (!choose) {
-        choose = create("button", "Choose " + card.querySelector("h3").textContent.trim(), "academy-button coach-select");
-        card.querySelector(".coach-hero-list").after(choose);
+      const coach = card.querySelector("h3").textContent.trim();
+      const schedule = "coaching.html?coach=" + card.dataset.coachId + "&tier=" + (vip ? "vip" : "academy");
+      const action = card.querySelector(".coach-select");
+      if (vip) {
+        action.href = schedule;
+        action.textContent = "View booking times with " + coach;
+        card.querySelector(".coach-upcoming a").href = "booking-student.html";
       }
-      const chosen = read("shared-heroes", []).length > 0;
-      const choiceLabel = card.querySelector(".coach-choice");
-      if (choiceLabel) choiceLabel.hidden = !chosen;
-      card.classList.toggle("coach-match--preferred", chosen);
-      if (!chosen) choose.textContent = "Choose " + card.querySelector("h3").textContent.trim();
-      choose.addEventListener("click", event => {
-        event.preventDefault();
-        const pref = preferences();
-        const shared = taught.filter(name => pref[name]).sort((a,b)=>pref[b]-pref[a]);
-        if (!shared.length) return;
-        write("heroes", pref);
-        write("shared-heroes", shared);
-        location.assign("introduction-student.html");
+      card.querySelector(".coach-preference").addEventListener("click", () => {
+        write("heroes", preferences());
+        write("preferred-coach", coach);
+        render();
+        status.textContent = "Your coach preference has been saved.";
       });
     }
     function render() {
@@ -109,9 +109,10 @@
         const taught = JSON.parse(card.dataset.taught);
         const matches = taught.some(name=>pref[name]);
         card.hidden = n > 0 && !matches;
-        const choose = card.querySelector(".coach-select");
-        choose.hidden = !matches;
-        choose.disabled = !matches;
+        const chosen = read("preferred-coach", "") === card.querySelector("h3").textContent.trim();
+        card.querySelector(".coach-preference").hidden = !matches || chosen;
+        card.querySelector(".coach-choice").hidden = !chosen;
+        card.classList.toggle("coach-match--preferred", chosen);
         for (const tag of card.querySelectorAll(".coach-hero-list > span")) tag.hidden = n > 0 && !pref[tag.textContent.trim()];
         if (!card.hidden) shown++;
       }
@@ -119,7 +120,12 @@
     }
     function save(event) {
       event.preventDefault();
-      write("heroes", preferences());
+      const pref = preferences();
+      write("heroes", pref);
+      const chosen = read("preferred-coach", "");
+      const card = cards.find(c => c.querySelector("h3").textContent.trim() === chosen);
+      if (card && !JSON.parse(card.dataset.taught).some(hero => pref[hero])) write("preferred-coach", "");
+      render();
       document.querySelector("#match-save-state").textContent = "Your hero choices are saved in this browser.";
     }
     form.addEventListener("submit", save);
@@ -127,7 +133,7 @@
     form.addEventListener("change", () => {
       render();
       const note = document.querySelector("#match-save-state");
-      if (note) note.textContent = "Save your heroes or choose a matching coach.";
+      if (note) note.textContent = "Save your heroes to keep your matches.";
       status.textContent = "Coach matches updated.";
     });
     search?.addEventListener("input", () => {
@@ -142,7 +148,7 @@
     });
     const tabs = document.querySelector(".match-view-switch");
     if (tabs) {
-      let active = "heroes";
+      let active = location.hash === "#coaches-heading" ? "coaches" : "heroes";
       const breakpoint = matchMedia("(max-width:760px)");
       function switchTab() {
         for (const btn of tabs.querySelectorAll("[data-match-view]")) {
@@ -164,54 +170,19 @@
     render();
   }
 
-  function introduction(fromCoach) {
-    const form = document.querySelector(".intro-composer");
-    const input = form?.querySelector("textarea");
-    if (!form || !input) return;
-    const student = fromCoach ? document.querySelector("main h1")?.textContent.trim().replace(/^Meet\s+/i,"") : document.querySelector(".intro-greeting p")?.textContent.split(",")[0];
-    const shared = read("shared-heroes", []);
-    const match = document.querySelector(".intro-greeting strong");
-    if (Array.isArray(shared) && shared.length && match) match.textContent = shared.join(", ");
-    const messages = create("div");
-    form.before(messages);
-    const status = localStatus();
-    form.after(status);
-    roleTools(document.querySelector(".intro-greeting") || form, fromCoach ? "introduction-student":"introduction-coach",
-      fromCoach ? "View as student":"View as coach",
-      () => { write("replies", []); status.textContent = "Sample conversation restored."; }, "Reset conversation");
-    function render() {
-      const replies = read("replies", []);
-      messages.replaceChildren();
-      if (!Array.isArray(replies)) return;
-      for (const reply of replies) {
-        if (!reply || typeof reply.body !== "string") continue;
-        const article = create("article", "", "intro-reply");
-        const header = create("header");
-        const time = new Date(reply.time);
-        const stamp = create("time", Number.isNaN(time.valueOf()) ? "" : time.toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}));
-        header.append(create("strong", reply.coach ? "Coach Willow" : student || "Demo student"), stamp);
-        article.append(header, create("p", reply.body));
-        messages.append(article);
-      }
+  function coachSchedule() {
+    const params = new URLSearchParams(location.search);
+    const select = document.getElementById("id_coach");
+    const selected = [...select.options].find(option => option.value && option.value === params.get("coach"));
+    if (!selected) return;
+    select.value = selected.value;
+    document.getElementById("coaching-schedule-heading").textContent = "Coaching with " + selected.textContent.trim();
+    if (params.get("tier") === "academy") {
+      const action = document.querySelector(".academy-coaching-block-action");
+      action.href = "membership.html#membership-switch-heading";
+      action.textContent = "Upgrade to VIP";
+      action.removeAttribute("aria-label");
     }
-    function send(e) {
-      e.preventDefault();
-      const body = input.value.trim();
-      if (!body) { input.focus(); return; }
-      const prior = read("replies", []);
-      const replies = Array.isArray(prior) ? prior : [];
-      const truncated = body.slice(0,1500);
-      write("replies", [...replies.slice(-49), {coach:fromCoach, body:truncated, time:Date.now()}]);
-      input.value = "";
-      status.textContent = "Message added to the demo conversation.";
-    }
-    input.disabled = false;
-    input.maxLength = 1500;
-    const button = form.querySelector("button");
-    if (button) { button.disabled = false; button.addEventListener("click", send); }
-    form.addEventListener("submit", send);
-    listeners.set("replies", render);
-    render();
   }
 
   function booking(fromCoach) {
@@ -338,6 +309,10 @@
       }
     }
     const topic = form.querySelector("[name=topic]");
+    const params = new URLSearchParams(location.search);
+    if (topic && [...topic.options].some(option => option.value === params.get("topic"))) {
+      topic.value = params.get("topic");
+    }
     const tags = document.querySelectorAll('[aria-label="Browse recordings by topic"] a, [aria-label="Topics"] a');
     for (const link of tags) {
       link.addEventListener("click", event => {
@@ -387,9 +362,13 @@
     }
     listeners.set("bookmarks",render);
     render();
+    const opened = cards.find(item => item.id === params.get("open"));
+    opened?.card.querySelector('button[aria-haspopup="dialog"]')?.click();
   }
   if (page === "coaches") coaches();
-  if (page === "introduction-student" || page === "introduction-coach") introduction(page.endsWith("-coach"));
+  if (page === "coaching") coachSchedule();
+  if (page === "introduction-student") location.replace("coaches.html");
+  if (page === "introduction-coach") location.replace("booking-coach.html");
   if (page === "booking-student" || page === "booking-coach") booking(page.endsWith("-coach"));
   if (page === "library") library();
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>Events | Death Slam Academy</title><link rel="stylesheet" href="../assets/b2dd0f19e862acd1.css"><link rel="stylesheet" href="../assets/09ce797cd63047d7.css"><link rel="stylesheet" href="../assets/3277afddb458dba2.css"><link rel="stylesheet" href="../showcase-shell.css"><script defer src="../showcase-shell.js"></script><link rel="stylesheet" href="../showcase-actions.css"><script defer src="../showcase-actions.js"></script></head><body data-showcase-page="events" data-showcase-version="new" class="academy-app min-h-screen">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"><title>Events | Death Slam Academy</title><link rel="stylesheet" href="../assets/b2dd0f19e862acd1.css"><link rel="stylesheet" href="../assets/09ce797cd63047d7.css"><link rel="stylesheet" href="../assets/3277afddb458dba2.css"><link rel="stylesheet" href="../showcase-shell.css"><script defer src="../showcase-shell.js"></script><link rel="stylesheet" href="../showcase-actions.css"><script defer src="../showcase-actions.js"></script><link rel="stylesheet" href="../showcase-event-times.css"><script src="../showcase-event-times.js" defer></script></head><body data-showcase-page="events" data-showcase-version="new" class="academy-app min-h-screen">
     <a class="academy-skip" href="#main-content">Skip to content</a>
     
 <header class="academy-sidebar">
@@ -167,13 +167,19 @@
         <main id="main-content" class="academy-main" tabindex="-1"><nav class="showcase-bar" aria-label="Showcase navigation"><a href="../index.html">Showcase</a><span>New Academy · Sample data</span><a href="../old/events.html">View Old Academy</a></nav>
             
 <div class="events-page">
-    <div class="academy-page-heading"><div><h1>Events</h1><p>Live classes and coaching sessions coming up.</p></div></div>
+    <div class="academy-page-heading"><div><h1>Events</h1><p>Live classes and coaching sessions coming up.</p><p data-demo-zone></p></div></div>
 
     
     
-    <div class="glass-card p-6 mb-6">
-        <p class="text-gray-400">No upcoming events scheduled. New classes appear here as soon as they are posted.</p>
-    </div>
+    <h2 class="events-section-title">Upcoming</h2><div class="glass-card p-6 mb-6"><article class="academy-demo-event"><div class="event-day" aria-hidden="true"><span data-demo-month></span><strong data-demo-day></strong></div><div><h3 class="font-semibold text-white">Rotation practice</h3><time data-demo-time></time></div></article></div>
+    <details id="organizer-view" class="glass-card event-editor"><summary>Organizer view · Schedule this class</summary>
+        <form id="demo-event-form"><div class="event-inputs">
+            <label>Date<input name="date" type="date" required></label>
+            <label>Start time<input name="clock" type="time" aria-describedby="time-help"></label>
+            <label>Time zone<select name="zone"><option value="America/New_York">Eastern (New York)</option><option value="America/Chicago">Central (Chicago)</option><option value="America/Denver">Mountain (Denver)</option><option value="America/Los_Angeles">Pacific (Los Angeles)</option><option value="Europe/London">London</option><option value="Asia/Tokyo">Tokyo</option><option value="UTC">UTC</option></select></label>
+        </div><p id="time-help">Leave the start time blank for a date-only event. Changes stay in this browser.</p>
+        <button class="events-action" type="submit">Save sample schedule</button><p role="status"></p></form>
+    </details>
     
 
     

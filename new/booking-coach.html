@@ -254,6 +254,7 @@
             
             
             <div class="glass-card p-5 flex-shrink-0 border-vip-400/30">
+                <div class="showcase-flow-tools"><a href="#session-notes">Add notes for a completed session</a></div>
                 <div class="mb-4">
                     
 
@@ -491,6 +492,23 @@
     </div>
 </div>
 
+            <section id="session-notes" class="glass-card p-5 mt-4 max-w-2xl" aria-labelledby="session-notes-heading">
+                <h2 id="session-notes-heading" class="text-lg font-semibold text-white">Coaching session notes</h2>
+                <p class="mt-2 text-sm text-gray-300">Ivy lane review &middot; Completed session with Demo student</p>
+                <form id="coaching-notes-form" class="coach-plan-form">
+                    <div class="learning-field"><label for="session-note-input">Session notes</label>
+                        <textarea id="session-note-input" rows="4" maxlength="4000">Hold cover while the wave pushes. Check the next objective before rotating.</textarea>
+                    </div>
+                    <div class="learning-field"><label for="session-board-input">Excalidraw board link</label>
+                        <p class="learning-help" id="session-board-help">Paste a shared HTTPS board link that the student can open.</p>
+                        <input type="url" id="session-board-input" maxlength="2048" aria-describedby="session-board-help">
+                    </div>
+                    <button type="submit" class="academy-button">Save to student profile</button>
+                    <p role="status" class="showcase-status" id="session-note-status"></p>
+                </form>
+                <div class="showcase-flow-tools"><a href="profile.html#session-notes">View student profile</a><span class="showcase-local-note">Changes stay in this browser.</span></div>
+            </section>
+            <script defer src="../showcase-session-notes.js"></script>
         </main>
         <footer class="academy-footer">
             <strong>DEATH SLAM ACADEMY</strong>
